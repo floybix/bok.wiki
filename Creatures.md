@@ -8,6 +8,8 @@ Nin is composed of two triangles attached to the center point of the head with r
 
 Legge has two legs with hip and knee joints.
 
+![Legge diagram showing body objects, points of interest and joints.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/legge.png)
+
 # hatto
 
 Hatto has a bifurcating limb with one thigh, two calves and four toes. It also has a hat (another limb with three segments).
