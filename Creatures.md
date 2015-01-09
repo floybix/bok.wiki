@@ -1,0 +1,14 @@
+So far, three creature types have been defined.
+
+# nin
+
+Nin is composed of two triangles attached to the center point of the head with revolute joints.
+
+# legge
+
+Legge has two legs with hip and knee joints.
+
+# hatto
+
+Hatto has a bifurcating limb with one thigh, two calves and four toes. It also has a hat (another limb with three segments).
+
