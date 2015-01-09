@@ -2,4 +2,4 @@ To play Hatto you write a "player" program to control a creature. The player see
 
 Since creatures have different limbs and joints, a program is specific to one type of creature. So the first decision is, which type of creature will you be controlling?
 
-You can write a player program in any language; see [Player servers].
+You can write a player program in any language; see [[Player servers|Player servers]].
