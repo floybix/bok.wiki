@@ -1,5 +1,5 @@
-You don't play hatto directly. Instead you make a program to play it. Your program is the player, and you tell it how to play.
+To play Hatto you write a "player" program to control a creature. The player sees the state of the world, such as its own position and the position of its opponent, and responds by moving the joints in its body.
 
-The aim of the game, in the simple arena, is to push your opponent off the platform, or at least avoid falling off until your opponent falls first.
+Since creatures have different limbs and joints, a program is specific to one type of creature. So the first decision is, which type of creature will you be controlling?
 
-How do you play? By exerting the muscles in your creature's joints. 
+You can write a player program in any language; see [Player servers].
