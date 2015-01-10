@@ -17,83 +17,80 @@ As an example, when two players are using the Nin creature type:
 Player A will receive information about the state of the world in the following nested data structure (the values here do not correspond to the screenshot above). The top-level keys include `my-key` and `entities`. The value of `my-key` looks up data on the player itself in `entities`.
 
 ```
-{:time 3.5333333333333306,
+{:time 3.299999999999998,
  :my-key :creature-a,
  :entities
  {:creature-b
   {:components
    {:limb-b
     ({:point [0.9 -0.4],
-      :position [7.127184 0.014943272],
-      :velocity [-2.4927692 6.91216E-11],
-      :angular-velocity -1.087027E-5}
+      :position [7.708381 0.0148358345],
+      :velocity [-2.4883113 5.802576E-10]}
      {:point [-0.7 -0.4],
-      :position [5.5359125 0.18181577],
-      :velocity [-2.4927673 1.7297618E-5],
-      :angular-velocity -1.087027E-5}),
+      :position [6.1171284 0.18188363],
+      :velocity [-2.4883163 -4.589374E-5]}),
     :limb-a
     ({:point [0.9 -0.4],
-      :position [6.2907357 1.491396],
-      :velocity [-2.493379 -1.2772561E-4],
-      :angular-velocity 2.0452065E-4}
+      :position [6.8720016 1.4913499],
+      :velocity [-2.4866931 3.3341703E-4]}
      {:point [-0.7 -0.4],
-      :position [6.915345 0.018293262],
-      :velocity [-2.493078 1.9921572E-8],
-      :angular-velocity 2.0452065E-4}),
+      :position [7.4966106 0.018315911],
+      :velocity [-2.4874794 -1.1525117E-8]}),
     :head
     ({:point [0 0],
-      :position [6.2738037 0.5066228],
-      :velocity [-2.4926844 -3.106834E-9],
-      :angular-velocity 5.0022655})}},
-  :creature-a
-  {:joints
+      :position [6.8550835 0.50661844],
+      :velocity [-2.4885375 1.702574E-8]})},
+   :joints
    {:limb-b-rj
-    {:joint-angle 3.1225064436541956,
-     :joint-speed -0.43642402,
-     :motor-on? true,
+    {:joint-angle -1.9432941754553639,
+     :joint-speed 4.993953,
      :motor-speed 0.0,
-     :motor-torque 68.471085},
+     :motor-torque 0.0},
     :limb-a-rj
-    {:joint-angle -2.893493048360554,
-     :joint-speed -4.5962996,
-     :motor-on? true,
-     :motor-speed -5.0,
-     :motor-torque -88.58554}},
-   :components
+    {:joint-angle 2.2634347597863353,
+     :joint-speed 4.994516,
+     :motor-speed 5.0,
+     :motor-torque 2.2632105}},
+   :angular-velocity 2.058352731646092},
+  :creature-a
+  {:components
    {:limb-b
     ({:point [0.9 -0.4],
-      :position [-7.324896 0.01681447],
-      :velocity [-2.1040366 0.18560433],
-      :angular-velocity -2.6065972}
+      :position [-7.068638 0.025467932],
+      :velocity [-0.002971992 0.4134117]}
      {:point [-0.7 -0.4],
-      :position [-8.063477 1.4362123],
-      :velocity [1.5957617 2.1107867],
-      :angular-velocity -2.6065972}),
+      :position [-8.274589 1.0769606],
+      :velocity [0.23549062 0.68690306]}),
     :limb-a
     ({:point [0.9 -0.4],
-      :position [-7.580242 0.015583873],
-      :velocity [1.9236991 0.069373995],
-      :angular-velocity 1.5532784}
+      :position [-7.945968 0.020349741],
+      :velocity [0.0052685738 0.33338633]}
      {:point [-0.7 -0.4],
-      :position [-7.917881 1.5795469],
-      :velocity [-0.5055708 -0.45507318],
-      :angular-velocity 1.5532784}),
+      :position [-7.7743354 1.6111206],
+      :velocity [0.7771057 0.25011063]}),
     :head
     ({:point [0 0],
-      :position [-7.3811975 0.98277104],
-      :velocity [0.4524134 0.39242738],
-      :angular-velocity -3.0430212})}},
+      :position [-7.4572763 0.87190104],
+      :velocity [0.47034818 -0.11296391]})},
+   :joints
+   {:limb-b-rj
+    {:joint-angle -2.6879325,
+     :joint-speed -2.751929,
+     :motor-speed 0.0,
+     :motor-torque 33.26565},
+    :limb-a-rj
+    {:joint-angle -1.7267545382287182,
+     :joint-speed -2.4935172,
+     :motor-speed -5.0,
+     :motor-torque -33.453617}},
+   :angular-velocity -1.437067808100192},
   :arena
   {:components
    {:ground
-    ({:point [-15 0],
-      :position [-15.0 0.0],
-      :velocity [0.0 0.0],
-      :angular-velocity 0.0}
-     {:point [15 0],
-      :position [15.0 0.0],
-      :velocity [0.0 0.0],
-      :angular-velocity 0.0})}}}}
+    ({:point [-15 0], :position [-15.0 0.0], :velocity [0.0 0.0]}
+     {:point [15 0], :position [15.0 0.0], :velocity [0.0 0.0]})},
+   :joints {},
+   :angular-velocity 0.0}}}
 ```
 
 
