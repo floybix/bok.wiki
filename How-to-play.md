@@ -6,94 +6,96 @@ You can write a player program in any language as it will be running over the ne
 
 # Perception
 
-A player perceives the world every time step as a set of (named) entities, including itself. In the simple game these are the opponent and the ground. Each entity is composed of a set of (named) objects: the limbs of the opponent, and the single box that is the ground. Finally, each object is represented by one or more Point Of Interest, typically a corner or any part which may hit something.
+A player perceives the world every time step as a set of (named) entities. In the simple game these are itself, its opponent and the ground. Each entity has a set of (named) components: the limbs of the creatures, or the single box that is the ground. Finally, each component is represented by one or more Point Of Interest, typically a corner or any part which may hit something.
 
-As an example, when the two players are using the Nin creature type:
+Data are given in units of metres, kilograms and seconds (MKS). Angles are in radians where 0 is to the right, 2*Pi is left, Pi is up and -Pi is down.
 
+As an example, when two players are using the Nin creature type:
 
-Each player will receive information about the state of the world in the following nested data structure: (the values here do not correspond to the screenshot above)
+![screenshot of Nin vs Nin](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/nin_vs_nin.png)
 
-* `:time 1.1`
-* `:myself`
-  * `:limbs`
-    * `:limb-b`
-      * <pre>{:point [0.9 -0.4],
-        :position [-10.156548 2.6907496],
-        :velocity [-1.3537929 -10.660763],
-        :angular-velocity -1.6435156}</pre>
-      * <pre>{:point [-0.7 -0.4],
-        :position [-10.414651 4.2697897],
-        :velocity [1.241384 -10.236566],
-        :angular-velocity -1.6435156}</pre>
-    * `:limb-a`
-      * <pre>{:point [0.9 -0.4],
-        :position [-10.700584 4.227344],
-        :velocity [-1.7395151 -13.659187],
-        :angular-velocity 3.3564873}
-      * <pre>{:point [-0.7 -0.4],
-        :position [-9.137594 3.885062],
-        :velocity [-0.5906497 -8.413031],
-        :angular-velocity 3.3564873}</pre>
-    * `:head`
-      * <pre>{:point [0 0],
-        :position [-9.906968 3.6440675],
-        :velocity [0.22556782 -11.062282],
-        :angular-velocity -1.6435131}</pre>
-  * `:joints`
-    * `:limb-b-rj`
-      * <pre>{:joint-speed 2.503395E-6,
-        :motor-on? true,
-        :motor-speed 0.0,
-        :motor-torque 0.2015625},
-    * `:limb-a-rj`
-      * <pre>{:joint-speed -5.0000005,
-        :motor-on? true,
-        :motor-speed -5.0,
-        :motor-torque -0.14866784}</pre>
-* `creature-b`
-  * `:limb-b`
-    * <pre>{:point [0.9 -0.4],
-    :position [10.951589 3.2580886],
-    :velocity [0.0017499812 -11.05848],
-    :angular-velocity 0.08804431}</pre>
-    * <pre>{:point [-0.7 -0.4],
-    :position [9.3534975 3.3361776],
-    :velocity [-0.005125312 -11.199183],
-    :angular-velocity 0.08804431}</pre>
-  * `:limb-a`
-    * <pre>{:point [0.9 -0.4],
-      :position [9.182629 3.27821],
-      :velocity [-1.1870475 -8.79267],
-      :angular-velocity -2.6221018}</pre>
-    * <pre>{:point [-0.7 -0.4],
-      :position [10.223361 4.4934964],
-      :velocity [1.9995575 -11.521577],
-      :angular-velocity -2.6221018}</pre>
- * `:head`
-   * <pre>{:point [0 0],
-     :position [10.071864 3.7016306],
-     :velocity [-0.037309434 -11.1358595],
-     :angular-velocity 2.3778985}</pre>
-* `:arena`
-  * `:ground`
-    * <pre>{:point [-15 0],
+Player A will receive information about the state of the world in the following nested data structure (the values here do not correspond to the screenshot above). The top-level keys include `my-key` and `entities`. The former (key) looks up the player itself in the latter (map).
+
+```
+{:time 3.5333333333333306,
+ :my-key :creature-a,
+ :entities
+ {:creature-b
+  {:components
+   {:limb-b
+    ({:point [0.9 -0.4],
+      :position [7.127184 0.014943272],
+      :velocity [-2.4927692 6.91216E-11],
+      :angular-velocity -1.087027E-5}
+     {:point [-0.7 -0.4],
+      :position [5.5359125 0.18181577],
+      :velocity [-2.4927673 1.7297618E-5],
+      :angular-velocity -1.087027E-5}),
+    :limb-a
+    ({:point [0.9 -0.4],
+      :position [6.2907357 1.491396],
+      :velocity [-2.493379 -1.2772561E-4],
+      :angular-velocity 2.0452065E-4}
+     {:point [-0.7 -0.4],
+      :position [6.915345 0.018293262],
+      :velocity [-2.493078 1.9921572E-8],
+      :angular-velocity 2.0452065E-4}),
+    :head
+    ({:point [0 0],
+      :position [6.2738037 0.5066228],
+      :velocity [-2.4926844 -3.106834E-9],
+      :angular-velocity 5.0022655})}},
+  :creature-a
+  {:joints
+   {:limb-b-rj
+    {:joint-angle 3.1225064436541956,
+     :joint-speed -0.43642402,
+     :motor-on? true,
+     :motor-speed 0.0,
+     :motor-torque 68.471085},
+    :limb-a-rj
+    {:joint-angle -2.893493048360554,
+     :joint-speed -4.5962996,
+     :motor-on? true,
+     :motor-speed -5.0,
+     :motor-torque -88.58554}},
+   :components
+   {:limb-b
+    ({:point [0.9 -0.4],
+      :position [-7.324896 0.01681447],
+      :velocity [-2.1040366 0.18560433],
+      :angular-velocity -2.6065972}
+     {:point [-0.7 -0.4],
+      :position [-8.063477 1.4362123],
+      :velocity [1.5957617 2.1107867],
+      :angular-velocity -2.6065972}),
+    :limb-a
+    ({:point [0.9 -0.4],
+      :position [-7.580242 0.015583873],
+      :velocity [1.9236991 0.069373995],
+      :angular-velocity 1.5532784}
+     {:point [-0.7 -0.4],
+      :position [-7.917881 1.5795469],
+      :velocity [-0.5055708 -0.45507318],
+      :angular-velocity 1.5532784}),
+    :head
+    ({:point [0 0],
+      :position [-7.3811975 0.98277104],
+      :velocity [0.4524134 0.39242738],
+      :angular-velocity -3.0430212})}},
+  :arena
+  {:components
+   {:ground
+    ({:point [-15 0],
       :position [-15.0 0.0],
       :velocity [0.0 0.0],
-      :angular-velocity 0.0}</pre>
-    * <pre>{:point [15 0],
+      :angular-velocity 0.0}
+     {:point [15 0],
       :position [15.0 0.0],
       :velocity [0.0 0.0],
-      :angular-velocity 0.0}</pre>
+      :angular-velocity 0.0})}}}}
+```
 
-
-
-entities
-
-points of interest
-
-joints
-
-data structure
 
 derived features
 
