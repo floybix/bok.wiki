@@ -14,7 +14,7 @@ As an example, when two players are using the Nin creature type:
 
 ![screenshot of Nin vs Nin](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/nin_vs_nin.png)
 
-Player A will receive information about the state of the world in the following nested data structure (the values here do not correspond to the screenshot above). The top-level keys include `my-key` and `entities`. The former (key) looks up the player itself in the latter (map).
+Player A will receive information about the state of the world in the following nested data structure (the values here do not correspond to the screenshot above). The top-level keys include `my-key` and `entities`. The value of `my-key` looks up data on the player itself in `entities`.
 
 ```
 {:time 3.5333333333333306,
