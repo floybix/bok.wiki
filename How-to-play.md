@@ -120,13 +120,14 @@ Using the low-level perception data, we can define some more useful, higher leve
 
 ``` clojure
 (defn point-features
-  [{pos :position, vel :velocity, :as info} eye eye-vel]
-  (let [rel-pos (v-sub pos eye)
+  [{pos :position, vel :velocity, :as point}
+   {eye-pos :position, eye-vel :velocity, :as eye}]
+  (let [rel-pos (v-sub pos eye-pos)
         rel-vel (v-sub vel eye-vel)]
-    (assoc info
+    (assoc point
       :relative-position rel-pos
       :angle-from-me (v-angle rel-pos)
-      :distance (v-dist pos eye)
+      :distance (v-dist pos eye-pos)
       :relative-velocity rel-vel
       :velocity-angle-to-me (v-angle (v-scale (v-sub rel-vel rel-pos) -1)))))
 ```
