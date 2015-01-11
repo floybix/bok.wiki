@@ -9,16 +9,16 @@ The data format is [Transit](https://github.com/cognitect/transit-format).
 
 All messages are sent as maps with keyword keys including at least `:type`.
 
-Communicating with the runner:
+Session with the runner:
 
-```
-_runner_ {:type :invite, :bout-id string}
-_player_ {:type :join, :bout-id string}
-_runner_ {:type :identify}
-_player_ {:type :ident, ...}
-_runner_ {:type :react, :data {...}}
-_player_ {:type :actions, :data {...}}
-...
-_runner_ {:type :finished}
-_player_ {:type :bye}
-```
+_runner_ `{:type :invite, :bout-id string}`  
+**player** `{:type :join, :bout-id string}`  
+_runner_ `{:type :identify}`  
+**player** `{:type :ident, ...}`  
+loop:  
+_runner_ `{:type :react, :data {...}}`  
+**player** `{:type :actions, :data {...}}`  
+...  
+_runner_ `{:type :finished}`  
+**player** `{:type :bye}`  
+
