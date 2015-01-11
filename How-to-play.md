@@ -114,10 +114,34 @@ Player A will receive information about the state of the world in the following 
    :angular-velocity 0.0}}}
 ```
 
+# Higher-level perception
 
-derived features
+Using the low-level perception data, we can define some more useful, higher level features. Some typical derived measures, where `eye` is my head position and `eye-vel` is my head velocity:
 
-# In-bout state
+``` clojure
+(defn point-features
+  [{pos :position, vel :velocity, :as info} eye eye-vel]
+  (let [rel-pos (v-sub pos eye)
+        rel-vel (v-sub vel eye-vel)]
+    (assoc info
+      :relative-position rel-pos
+      :angle-from-me (v-angle rel-pos)
+      :distance (v-dist pos eye)
+      :relative-velocity rel-vel
+      :velocity-angle-to-me (v-angle (v-scale (v-sub rel-vel rel-pos) -1)))))
+```
 
-# Example
+# Action
+
+A player responds to its perception of the world by moving, using its joints. Accordingly, the response data gives the target speed for each joint to move at, or a `nil` value if a joint should relax. Note that a value of 0 (zero) is different to `nil`: 0 means that force should be actively exerted to maintain the joint speed at zero despite contact forces.
+
+Joints have a maximum motor torque, currently 1000 N m.
+
+# Implementation
+
+How you go about implementing a player program will depend on the language you use. See:
+
+* [[Clojure players]]
+* ...
+
 
