@@ -30,23 +30,29 @@ Player A will receive information about the state of the world in the following 
  {:creature-b
   {:components
    {:limb-b
-    ({:point [0.9 -0.4],
-      :position [7.708381 0.0148358345],
-      :velocity [-2.4883113 5.802576E-10]}
-     {:point [-0.7 -0.4],
-      :position [6.1171284 0.18188363],
-      :velocity [-2.4883163 -4.589374E-5]}),
+    {:angle -0.10460857,
+     :points
+     ({:point [0.9 -0.4],
+       :position [7.708381 0.0148358345],
+       :velocity [-2.4883113 5.802576E-10]}
+      {:point [-0.7 -0.4],
+       :position [6.1171284 0.18188363],
+       :velocity [-2.4883163 -4.589374E-5]})},
     :limb-a
-    ({:point [0.9 -0.4],
-      :position [6.8720016 1.4913499],
-      :velocity [-2.4866931 3.3341703E-4]}
-     {:point [-0.7 -0.4],
-      :position [7.4966106 0.018315911],
-      :velocity [-2.4874794 -1.1525117E-8]}),
+    {:angle 1.9718473593341272,
+     :points
+     ({:point [0.9 -0.4],
+       :position [6.8720016 1.4913499],
+       :velocity [-2.4866931 3.3341703E-4]}
+      {:point [-0.7 -0.4],
+       :position [7.4966106 0.018315911],
+       :velocity [-2.4874794 -1.1525117E-8]})},
     :head
-    ({:point [0 0],
-      :position [6.8550835 0.50661844],
-      :velocity [-2.4885375 1.702574E-8]})},
+    {:angle -2.0479027112219654,
+     :points
+     ({:point [0 0],
+       :position [6.8550835 0.50661844],
+       :velocity [-2.4885375 1.702574E-8]})}},
    :joints
    {:limb-b-rj
     {:joint-angle -1.9432941754553639,
@@ -62,23 +68,29 @@ Player A will receive information about the state of the world in the following 
   :creature-a
   {:components
    {:limb-b
-    ({:point [0.9 -0.4],
-      :position [-7.068638 0.025467932],
-      :velocity [-0.002971992 0.4134117]}
-     {:point [-0.7 -0.4],
-      :position [-8.274589 1.0769606],
-      :velocity [0.23549062 0.68690306]}),
+    {:angle -0.7171003182781774,
+     :points
+     ({:point [0.9 -0.4],
+       :position [-7.068638 0.025467932],
+       :velocity [-0.002971992 0.4134117]}
+      {:point [-0.7 -0.4],
+       :position [-8.274589 1.0769606],
+       :velocity [0.23549062 0.68690306]})},
     :limb-a
-    ({:point [0.9 -0.4],
-      :position [-7.945968 0.020349741],
-      :velocity [0.0052685738 0.33338633]}
-     {:point [-0.7 -0.4],
-      :position [-7.7743354 1.6111206],
-      :velocity [0.7771057 0.25011063]}),
+    {:angle -1.6782787481891077,
+     :points
+     ({:point [0.9 -0.4],
+       :position [-7.945968 0.020349741],
+       :velocity [0.0052685738 0.33338633]}
+      {:point [-0.7 -0.4],
+       :position [-7.7743354 1.6111206],
+       :velocity [0.7771057 0.25011063]})},
     :head
-    ({:point [0 0],
-      :position [-7.4572763 0.87190104],
-      :velocity [0.47034818 -0.11296391]})},
+    {:angle 2.8781524975989186,
+     :points
+     ({:point [0 0],
+       :position [-7.4572763 0.87190104],
+       :velocity [0.47034818 -0.11296391]})}},
    :joints
    {:limb-b-rj
     {:joint-angle -2.6879325,
@@ -94,8 +106,10 @@ Player A will receive information about the state of the world in the following 
   :arena
   {:components
    {:ground
-    ({:point [-15 0], :position [-15.0 0.0], :velocity [0.0 0.0]}
-     {:point [15 0], :position [15.0 0.0], :velocity [0.0 0.0]})},
+    {:angle 0.0,
+     :points
+     ({:point [-15 0], :position [-15.0 0.0], :velocity [0.0 0.0]}
+      {:point [15 0], :position [15.0 0.0], :velocity [0.0 0.0]})}},
    :joints {},
    :angular-velocity 0.0}}}
 ```
