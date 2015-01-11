@@ -6,9 +6,14 @@ You can write a player program in any language as it will be running over the ne
 
 # Perception
 
-A player perceives the world every time step as a set of (named) entities. In the simple game these are itself, its opponent and the ground. Each entity has a set of (named) components: the limbs of the creatures, or the single box that is the ground. Each component is represented by one or more Point Of Interest, typically the corners or any part which might hit something. Finally, entities may also have a set of (named) joints, and an angular velocity.
+A player perceives the world every time step as a set of (named) entities. In the simple game these are itself, its opponent and the ground. Each entity has a set of (named) components: the limbs of the creatures, or the single box that is the ground. Each component is represented by one or more Point Of Interest, typically the corners or any part which might hit something. Finally, entities may also have a set of (named) joints, and an angular velocity. In summary:
 
-Data are given in units of metres, kilograms and seconds (MKS). Angles are in radians where 0 is to the right, 2*Pi is left, Pi is up and -Pi is down.
+* **entities** consist of named components, named joints and entity properties (angular velocity);
+* **components** consist of points-of-interest and component properties (angle);
+* **points-of-interest** have position and velocity.
+* **joints** have joint speed, joint angle, motor speed and motor torque.
+
+Data are given in units of metres, kilograms and seconds (MKS). Angles are in radians where 0 is to the right, 2pi is left, pi is up and -pi is down. Angular velocity / joint speed is in radians per second.
 
 ## Example
 
