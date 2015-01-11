@@ -19,6 +19,6 @@ loop:
 _runner_ `{:type :react, :bout-id string, :data {...}}`  
 **player** `{:type :actions, :data {...}}`  
 ...  
-_runner_ `{:type :finished}`  
+_runner_ `{:type :finished, :bout-id string}`  
 **player** `{:type :bye}`  
 
