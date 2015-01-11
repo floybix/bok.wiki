@@ -6,11 +6,13 @@ You can write a player program in any language as it will be running over the ne
 
 # Perception
 
-A player perceives the world every time step as a set of (named) entities. In the simple game these are itself, its opponent and the ground. Each entity has a set of (named) components: the limbs of the creatures, or the single box that is the ground. Finally, each component is represented by one or more Point Of Interest, typically a corner or any part which may hit something.
+A player perceives the world every time step as a set of (named) entities. In the simple game these are itself, its opponent and the ground. Each entity has a set of (named) components: the limbs of the creatures, or the single box that is the ground. Each component is represented by one or more Point Of Interest, typically the corners or any part which might hit something. Finally, entities may also have a set of (named) joints, and an angular velocity.
 
 Data are given in units of metres, kilograms and seconds (MKS). Angles are in radians where 0 is to the right, 2*Pi is left, Pi is up and -Pi is down.
 
-As an example, when two players are using the Nin creature type:
+## Example
+
+Take a scene where two players are using the Nin creature type:
 
 ![screenshot of Nin vs Nin](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/nin_vs_nin.png)
 
