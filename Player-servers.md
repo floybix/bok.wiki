@@ -16,7 +16,7 @@ _runner_ `{:type :invite, :bout-id string}`
 _runner_ `{:type :identify}`  
 **player** `{:type :ident, ...}`  
 loop:  
-_runner_ `{:type :react, :data {...}}`  
+_runner_ `{:type :react, :bout-id string, :data {...}}`  
 **player** `{:type :actions, :data {...}}`  
 ...  
 _runner_ `{:type :finished}`  
