@@ -13,7 +13,7 @@ A player perceives the world every time step as a set of (named) entities. In th
 * **points-of-interest** have position and velocity.
 * **joints** have joint speed, joint angle, motor speed and motor torque.
 
-Data are given in units of metres, kilograms and seconds (MKS). Angles are in radians where 0 is to the right, 2pi is left, pi is up and -pi is down. Angular velocity / joint speed is in radians per second.
+Data are given in units of metres, kilograms and seconds (MKS). Angles are in radians where 0 is to the right, 2pi is left, pi is up and -pi is down. Angular velocity (and joint speed of revolute joints) is in radians per second.
 
 ## Example
 
@@ -114,15 +114,16 @@ Player A will receive information about the state of the world in the following 
    :angular-velocity 0.0}}}
 ```
 
-# Higher-level perception
+# Higher-level features
 
-Using the low-level perception data, we can define some more useful, higher level features. Some typical derived measures, where `eye` is my head position and `eye-vel` is my head velocity:
+Using the low-level perception data, we can define some more useful, higher level features. Some typical derived measures at a point, where `eye` is my head point:
 
 ``` clojure
 (defn point-features
-  [{pos :position, vel :velocity, :as point}
-   {eye-pos :position, eye-vel :velocity, :as eye}]
-  (let [rel-pos (v-sub pos eye-pos)
+  [point eye]
+  (let [{pos :position, vel :velocity} point
+        {eye-pos :position, eye-vel :velocity} eye
+        rel-pos (v-sub pos eye-pos)
         rel-vel (v-sub vel eye-vel)]
     (assoc point
       :relative-position rel-pos
