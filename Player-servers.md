@@ -1,7 +1,7 @@
 
 Player programs run as TCP servers, accepting bouts with all comers.
 
-Player servers must use [ZeroMQ](http://zeromq.org/) and open sockets of type `REP`.
+Player servers must bind [ZeroMQ](http://zeromq.org/) sockets.
 
 The data format is [Transit](https://github.com/cognitect/transit-format).
 
