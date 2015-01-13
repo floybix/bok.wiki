@@ -1,6 +1,6 @@
 Use the Clojure REPL for rapid experimentation.
 
-Start a REPL in the cljplayer project. This will probably in your favourite IDE, but here's the bare terminal option:
+Start a REPL in the cljplayer project. This will probably be in your favourite IDE, but here's the bare terminal option:
 ```
 cd hatto/players/clojure
 lein repl
@@ -35,4 +35,9 @@ Switch back to the player server REPL. Change `my-action-fn` to return `:limb-a1
 (use :reload 'org.nfrac.hatto.examples.legge1)
 ```
 and un-pause the game.
+
+Peek at the current state
+```clojure
+(pprint (:current (val (first @bouts-a))))
+```
 
