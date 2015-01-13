@@ -13,7 +13,7 @@ A player perceives the world every time step as a set of (named) entities. In th
 * **points-of-interest** have position and velocity.
 * **joints** have joint speed, joint angle, motor speed and motor torque.
 
-Data are given in units of metres, kilograms and seconds (MKS). Angles are in radians where 0 is to the right, 2pi is left, pi is up and -pi is down. Angular velocity (and joint speed of revolute joints) is in radians per second.
+Data are given in units of metres, kilograms and seconds (MKS). Angles are in radians where 0 is to the right, pi is left, pi/2 is up and -pi/2 is down. Angular velocity (and joint speed of revolute joints) is in radians per second.
 
 ## Example
 
