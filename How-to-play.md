@@ -169,7 +169,7 @@ Using the low-level perception data, we can define some more useful, higher leve
 
 A player responds to its perception of the world by moving, using its joints. Accordingly, the response data gives the target speed for each joint to move at, or a `nil` value if a joint should relax. Note that a value of 0 means that force should be actively exerted to maintain the joint speed at zero despite contact forces.
 
-Joints have a maximum motor torque, currently 1000 N m.
+Joints have a maximum motor torque, currently 100 N m.
 
 In the example above the player could respond with
 ```
