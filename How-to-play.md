@@ -17,9 +17,11 @@ Data are given in units of metres, kilograms and seconds (MKS). Angles are in ra
 
 ## Example
 
-Take a scene where two players are both using the `legsoid` creature type.
+Take a scene where two players are both using the `legsoid` creature type:
 
-Player A will receive information about the state of the world in the following nested data structure (the values here do not correspond to the screenshot above). The top-level keys include `my-key` and `entities`. The value of `my-key` looks up data on the player itself in `entities`.
+![legsoid diagram showing body components, points of interest and joints.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/legsoid.png)
+
+Player A will receive information about the state of the world in the following nested data structure (the values here do not correspond to the image above). The top-level keys include `my-key` and `entities`. The value of `my-key` looks up data on the player itself in `entities`.
 
 ```
 {:time 2.5666666666666673,
