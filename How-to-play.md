@@ -1,12 +1,12 @@
-To play Hatto you write a "player" program to control a creature. The player sees the state of the world, such as its own position and the position of its opponent, and responds by moving the joints in its body.
+In Hatto you write a "player" program to control a creature. The player sees the state of the world, such as its own position and the position of its opponent, and responds with actions like moving the joints in its body.
 
-Since creatures have different limbs and joints, a program is specific to one type of creature. So the first decision is, which type of creature will your player be controlling?
+Since creatures have different limbs and joints, a program is specific to one type of creature. So the first decision is, which type of [[creature|Creatures]] will your player be controlling?
 
 You can write a player program in any language as it will be running over the network; see [[Player servers|Player servers]].
 
 # Perception
 
-A player perceives the world every time step as a set of (named) entities. In the simple game these are itself, its opponent and the ground. Each entity has a set of (named) components: the limbs of the creatures, or the single box that is the ground. Each component is represented by one or more Point Of Interest, typically the corners or any part which might hit something. Finally, entities may also have a set of (named) joints, and an angular velocity. In summary:
+In Hatto, we work with high-level sensory input, ignoring the tasks of object segmentation and visual tracking. A player perceives the world every time step as a set of (named) entities. In the simple game these are itself, its opponent and the ground. Each entity has a set of (named) components: the limbs of the creatures, or the single box that is the ground. Each component is represented by one or more Point Of Interest, typically the edges. Finally, entities may also have a set of (named) joints, and an angular velocity. In summary:
 
 * **entities** consist of named components, named joints and entity properties (angular velocity);
 * **components** consist of points-of-interest and component properties (angle);
@@ -17,92 +17,122 @@ Data are given in units of metres, kilograms and seconds (MKS). Angles are in ra
 
 ## Example
 
-Take a scene where two players are using the Nin creature type:
-
-![screenshot of Nin vs Nin](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/nin_vs_nin.png)
+Take a scene where two players are both using the `legsoid` creature type.
 
 Player A will receive information about the state of the world in the following nested data structure (the values here do not correspond to the screenshot above). The top-level keys include `my-key` and `entities`. The value of `my-key` looks up data on the player itself in `entities`.
 
 ```
-{:time 3.299999999999998,
+{:time 2.5666666666666673,
  :my-key :creature-a,
  :entities
  {:creature-b
   {:components
-   {:limb-b
-    {:angle -0.10460857,
+   {:limb-a2
+    {:angle -0.5570175012005407,
      :points
-     ({:point [0.9 -0.4],
-       :position [7.708381 0.0148358345],
-       :velocity [-2.4883113 5.802576E-10]}
-      {:point [-0.7 -0.4],
-       :position [6.1171284 0.18188363],
-       :velocity [-2.4883163 -4.589374E-5]})},
-    :limb-a
-    {:angle 1.9718473593341272,
+     ({:point [1.0 0.0],
+       :position [10.270387 0.05634874],
+       :velocity [-0.42708933 0.13617718]})},
+    :limb-a1
+    {:angle -1.1846138318274342,
      :points
-     ({:point [0.9 -0.4],
-       :position [6.8720016 1.4913499],
-       :velocity [-2.4866931 3.3341703E-4]}
-      {:point [-0.7 -0.4],
-       :position [7.4966106 0.018315911],
-       :velocity [-2.4874794 -1.1525117E-8]})},
+     ({:point [1.0 0.0],
+       :position [9.421559 0.5850101],
+       :velocity [1.1306016 4.7750745]})},
+    :limb-b1
+    {:angle -0.41479293,
+     :points
+     ({:point [1.0 0.0],
+       :position [9.960137 1.111513],
+       :velocity [-4.4889407 3.5752382]})},
+    :limb-b2
+    {:angle -1.1242425,
+     :points
+     ({:point [1.0 0.0],
+       :position [10.389449 0.20941573],
+       :velocity [-8.28328 1.4985988]})},
     :head
-    {:angle -2.0479027112219654,
+    {:angle 0.0,
      :points
      ({:point [0 0],
-       :position [6.8550835 0.50661844],
-       :velocity [-2.4885375 1.702574E-8]})}},
+       :position [9.045213 1.5133812],
+       :velocity [-4.495156 3.4216406]})}},
    :joints
-   {:limb-b-rj
-    {:joint-angle -1.9432941754553639,
-     :joint-speed 4.993953,
-     :motor-speed 0.0,
-     :motor-torque 0.0},
-    :limb-a-rj
-    {:joint-angle 2.2634347597863353,
-     :joint-speed 4.994516,
+   {:limb-a2-rj
+    {:joint-angle 0.6275958537897353,
+     :joint-speed -10.139971,
+     :motor-speed -8.0,
+     :motor-torque -45.819378},
+    :limb-a1-rj
+    {:joint-angle -1.1846138318274342,
+     :joint-speed 5.512737,
      :motor-speed 5.0,
-     :motor-torque 2.2632105}},
-   :angular-velocity 2.058352731646092},
+     :motor-torque -56.905926},
+    :limb-b1-rj
+    {:joint-angle -0.41479293,
+     :joint-speed 0.12366268,
+     :motor-speed 0.0,
+     :motor-torque 10.501009},
+    :limb-b2-rj
+    {:joint-angle -0.70944965,
+     :joint-speed -4.459429,
+     :motor-speed nil,
+     :motor-torque 0.0}},
+   :angular-velocity -0.41965486638228033},
   :creature-a
   {:components
-   {:limb-b
-    {:angle -0.7171003182781774,
+   {:limb-a2
+    {:angle 3.129914236052919,
      :points
-     ({:point [0.9 -0.4],
-       :position [-7.068638 0.025467932],
-       :velocity [-0.002971992 0.4134117]}
-      {:point [-0.7 -0.4],
-       :position [-8.274589 1.0769606],
-       :velocity [0.23549062 0.68690306]})},
-    :limb-a
-    {:angle -1.6782787481891077,
+     ({:point [1.0 0.0],
+       :position [-8.537948 0.07630302],
+       :velocity [0.051252976 0.8159118]})},
+    :limb-a1
+    {:angle -0.5911255359807726,
      :points
-     ({:point [0.9 -0.4],
-       :position [-7.945968 0.020349741],
-       :velocity [0.0052685738 0.33338633]}
-      {:point [-0.7 -0.4],
-       :position [-7.7743354 1.6111206],
-       :velocity [0.7771057 0.25011063]})},
+     ({:point [1.0 0.0],
+       :position [-7.5375705 0.056422234],
+       :velocity [-0.0035108328 -0.038159728]})},
+    :limb-b1
+    {:angle 1.244840447102682,
+     :points
+     ({:point [1.0 0.0],
+       :position [-7.995316 1.6040775],
+       :velocity [2.937356 1.3068984]})},
+    :limb-b2
+    {:angle -0.03671959,
+     :points
+     ({:point [1.0 0.0],
+       :position [-6.99627 1.56941],
+       :velocity [2.7540383 2.1891658]})},
     :head
-    {:angle 2.8781524975989186,
+    {:angle 0.0,
      :points
      ({:point [0 0],
-       :position [-7.4572763 0.87190104],
-       :velocity [0.47034818 -0.11296391]})}},
+       :position [-8.315682 0.65649927],
+       :velocity [1.1223488 1.832921]})}},
    :joints
-   {:limb-b-rj
-    {:joint-angle -2.6879325,
-     :joint-speed -2.751929,
-     :motor-speed 0.0,
-     :motor-torque 33.26565},
-    :limb-a-rj
-    {:joint-angle -1.7267545382287182,
-     :joint-speed -2.4935172,
-     :motor-speed -5.0,
-     :motor-torque -33.453617}},
-   :angular-velocity -1.437067808100192},
+   {:limb-a2-rj
+    {:joint-angle -2.562145535145895,
+     :joint-speed 1.025433,
+     :motor-speed 5.0,
+     :motor-torque 38.425022},
+    :limb-a1-rj
+    {:joint-angle -0.5911255359807726,
+     :joint-speed -1.8413454,
+     :motor-speed -10.0,
+     :motor-torque -100.00001},
+    :limb-b1-rj
+    {:joint-angle 1.244840447102682,
+     :joint-speed -1.8670558,
+     :motor-speed -2.0,
+     :motor-torque 28.628557},
+    :limb-b2-rj
+    {:joint-angle -1.28156024614443,
+     :joint-speed 2.5728807,
+     :motor-speed 2.0,
+     :motor-torque 15.000366}},
+   :angular-velocity -0.4817072107039747},
   :arena
   {:components
    {:ground
