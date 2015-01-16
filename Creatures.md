@@ -1,19 +1,19 @@
 So far, three creature types have been defined.
 
-# nin
+# legsoid
 
-Nin is composed of two triangles attached to the center point of the head with revolute joints. Head diameter is 1m with a density of 5 kg/m2, and limbs have the same density. Its total mass is 9.5 kg.
+A `legsoid` has two legs with hip and knee joints, extending 2m. Head diameter is 1m with a density of 5 kg/m2, and limbs have double the density. Its total mass is 8 kg.
 
-# legge
+![legsoid diagram showing body components, points of interest and joints.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/legsoid.png)
 
-Legge has two legs with hip and knee joints. Head diameter is 1m with a density of 5 kg/m2, and limbs have double the density. Its total mass is 8 kg.
+# humanoid
 
-![Legge diagram showing body objects, points of interest and joints.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/legge.png)
+A `humanoid` has two legs like `legsoid`, though shorter at 1.5m. Its two arms are identical to its legs. All limbs are connected to the 1m x 0.5m torso. Head diameter is 0.5m with a density of 5 kg/m2, and limbs have double the density. Its total mass is 9 kg.
 
-# hatto
+![humanoid diagram showing body components, points of interest and joints.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/humanoid.png)
 
-Hatto has a bifurcating limb with one thigh, two calves and four toes. It also has a hat (another limb with three segments). Head diameter is 1m with a density of 5 kg/m2, and limbs have double the density. Its total mass is 10 kg.
+# wormoid
 
-![Hatto diagram showing body objects and points of interest.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/hatto.png)
+A `wormoid` has a single limb of 6 equal segments, extending 6m. Head diameter is 0.5m with a density of 5 kg/m2, and limbs have double the density. Its total mass is 7kg.
 
-Joints are named as with Legge: each limb has a revolute joint with a `-rj` suffix.
+![wormoid diagram showing body components, points of interest and joints.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/wormoid.png)
