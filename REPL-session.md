@@ -24,7 +24,7 @@ Use the `sandbox` arena type so the creatures can't fall off and the game runs f
 
 ```
 cd hatto/runner
-lein run -m org.nfrac.hatto.visual-runner tcp://localhost:5555 tcp://localhost:5556 sandbox
+lein run -m org.nfrac.hatto.visual-runner sandbox tcp://localhost:5555 tcp://localhost:5556
 ```
 
 Note you can pause the game by pressing Spacebar when focus is in the visual runner display window. Also you can drag objects around with the mouse.
