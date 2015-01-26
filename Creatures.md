@@ -14,6 +14,6 @@ A `humanoid` has two legs like `legsoid`, though shorter at 1.5m. Its two arms a
 
 # wormoid
 
-A `wormoid` has a single limb of 6 equal segments, extending 6m. Head diameter is 0.5m with a density of 5 kg/m2, and limbs have double the density. Its total mass is 7kg.
+A `wormoid` has a single limb of ~~6~~ 5 equal segments, extending 5m. Head diameter is 0.5m with a density of 5 kg/m2, and limbs have double the density. Its total mass is 6kg.
 
 ![wormoid diagram showing body components, points of interest and joints.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/wormoid.png)
