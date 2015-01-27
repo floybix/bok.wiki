@@ -1,4 +1,4 @@
-In Hatto you write a "player" program to control a creature. The player sees the state of the world, such as its own position and the position of its opponent, and responds with actions like moving the joints in its body.
+You can write a "player" program to control a creature. The player sees the state of the world, such as its own position and the position of its opponent, and responds with actions like moving the joints in its body.
 
 Since creatures have different limbs and joints, a program is specific to one type of creature. So the first decision is, which type of [[creature|Creatures]] will your player be controlling?
 
@@ -6,7 +6,7 @@ You can write a player program in any language as it will be running over the ne
 
 # Perception
 
-In Hatto, we work with high-level sensory input, ignoring the tasks of object segmentation and visual tracking. A player perceives the world every time step as a set of (named) entities. In the simple game these are itself, its opponent and the ground. Each entity has a set of (named) components: the limbs of the creatures, or the single box that is the ground. Each component is represented by one or more Point Of Interest, typically the edges. Finally, entities may also have a set of (named) joints, and an angular velocity. In summary:
+We work with high-level sensory input, ignoring the tasks of object segmentation and visual tracking. A player perceives the world every time step as a set of (named) entities. In the simple game these are itself, its opponent and the ground. Each entity has a set of (named) components: the limbs of the creatures, or the single box that is the ground. Each component is represented by one or more Point Of Interest, typically the edges. Finally, entities may also have a set of (named) joints, and an angular velocity. In summary:
 
 * **entities** consist of named components, named joints and entity properties (angular velocity);
 * **components** consist of points-of-interest and component properties (angle);
