@@ -6,38 +6,42 @@ cd bok/players/clojure
 lein repl
 ```
 
+Now in the REPL we want to load your player namespace and start its server so it can join games run in the separate runner process. For example here we are working on the `examples.bipoid1` namespace.
+
 ``` clojure
-(use 'org.nfrac.bok.examples.legge1)
-;; to peek at the state later
-(defonce bouts-a (atom {}))
-(defonce bouts-b (atom {}))
-;; start up 2 player servers
-(future (main 5555 bouts-a))
+(use 'org.nfrac.bok.examples.bipoid1)
+;; so we can peek at the state later
+(def bouts (atom {}))
+;; start the player server on given TCP port
+(def th #(Thread. (main 5555 bouts))
+(.start th)
 ;=> starting server on TCP port  5555
-(future (main 5556 bouts-b))
-;=> starting server on TCP port  5556
 ```
 
-Start the visual runner, either from the command line or another REPL. (We can't start it from the cljplayer project REPL since it is a completely separate project not included in dependencies / classpath).
+It makes sense to start another player server too, since your player code will want to refer to other players and it makes it more interesting.
 
-Use the `sandbox` arena type so the creatures can't fall off and the game runs forever.
+```
+cd players/clojure
+lein run -m org.nfrac.bok.examples.humanoid2 5556
+```
+
+Finally, start the visual runner to begin a game. Use the `sandbox` arena type so the creatures can't fall off and the game runs forever.
 
 ```
 cd bok/runner
 lein run -m org.nfrac.bok.visual-runner sandbox tcp://localhost:5555 tcp://localhost:5556
 ```
 
-Note you can pause the game by pressing Spacebar when focus is in the visual runner display window. Also you can drag objects around with the mouse.
+Note you can pause the game by pressing Spacebar when focus is in the visual runner display window.
 
-Switch back to the player server REPL. Change `my-action-fn` to return `:limb-a1-rj 10`. Then reload:
+Switch back to the player server REPL. Change `my-action-fn` to return `:limb-a1 10`. Then reload:
 
 ``` clojure
-(use :reload 'org.nfrac.bok.examples.legge1)
+(use :reload 'org.nfrac.bok.examples.bipoid1)
 ```
 and un-pause the game.
 
 Peek at the current state
 ```clojure
-(pprint (:current (val (first @bouts-a))))
+(pprint (:current (val (first @bouts))))
 ```
-
