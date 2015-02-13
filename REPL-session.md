@@ -34,14 +34,15 @@ lein run -m org.nfrac.bok.visual-runner sandbox tcp://localhost:5555 tcp://local
 
 Note you can pause the game by pressing Spacebar when focus is in the visual runner display window.
 
-Switch back to the player server REPL. Change `my-action-fn` to return `:limb-a1 10`. Then reload:
+Switch back to the player server REPL. Change the numbers in one of the `:joint-motors`. Then reload:
 
 ``` clojure
 (use :reload 'org.nfrac.bok.examples.bipoid1)
 ```
-and un-pause the game.
+and un-pause the game to see the effects.
 
 Peek at the current state
 ```clojure
-(pprint (:current (val (first @bouts))))
+(pprint (->> @bouts first val :current))
+(pprint (->> @bouts first val :actions))
 ```
