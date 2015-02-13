@@ -18,7 +18,7 @@ Now in the REPL we want to load your player namespace and start its server so it
 ;=> starting server on TCP port  5555
 ```
 
-It makes sense to start another player server too, since your player code will want to refer to other players and it makes it more interesting.
+It makes sense to start another player too, since your player code will want to refer to other players and it makes it more interesting. You could start it from the REPL or from the terminal:
 
 ```
 cd players/clojure
