@@ -183,15 +183,15 @@ Player A will receive information about the state of the world in the following 
 
 # Action
 
-A player responds to its perception of the world by taking actions. Usually this involves moving, using its joints. Accordingly, the response data gives the target speed for each joint to move at, or a `nil` value if a joint should relax. Note that a value of 0 means that force should be actively exerted to maintain the joint speed at zero despite contact forces.
+A player responds to its perception of the world by taking actions. Usually this involves moving, using its joints. Accordingly, the response data gives the target speed for each joint to move at, or a `nil` value if a joint should relax. Speed is in radians per second, and positive is counter-clockwise. Note that a speed value of 0 means that a force should be actively exerted to maintain the joint speed at zero despite contact forces. A second parameter is the maximum torque to use in attaining the target speed. A global limit is also applied to joint motor torques, currently 200 N m.
 
-Joints have a maximum motor torque, currently 200 N m.
-
-In the example above the player could respond with
+As an example, a bipoid player could respond with
 ```
-{:joints {:limb-a [5.0 200]   ;; [speed max-torque]
-          :limb-b nil}
- :raycast 0.0                 ;; an angle (0 = right, Pi = left)
+{:joint-motors {:limb-a [5.0 200]   ;; [speed max-torque]
+                :limb-b nil}
+ :raycast 0.0                       ;; an angle (0 = right, Pi = left)
+ :gun {:fire true
+       :speed 1.0}
 }
 ```
 
