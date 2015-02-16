@@ -35,12 +35,12 @@ Bok provides high-level sensory input, ignoring the tasks of object segmentation
 
 ## The Raycast API
 
-There is another way to receive sensory input: using raycasting. A raycast is an action asking what can be seen at a specific angle from one's eyes (i.e. head position). The result of a raycast is returned in the scene perception on the following time step, and consists of the entity id of whatever entity was seen, if any, and the distance to it. One one raycast angle can be perceived per time step.
+There is another way to receive sensory input: using raycasting. A raycast is an action asking what can be seen at a specific angle from one's eyes (i.e. head position). The result of a raycast is returned in the scene perception on the following time step, and consists of the entity id of whatever entity was seen, if any, and the distance to it. Only one raycast angle can be perceived per time step.
 
 
 ## Line of sight filtering
 
-If another player (specifically its head) can not be seen directly, i.e. when some other object is blocking the line of sight, that player can not be perceived and is omitted from the scene.
+If another player (specifically its head) can not be seen directly, i.e. when some other object is blocking the line of sight, that player can not be perceived and is excluded from the perception data.
 
 ## Units
 
@@ -58,19 +58,141 @@ Take a scene where two players are both using the `bipoid` creature type:
 Player A will receive information about the state of the world in the following nested data structure (the values here do not correspond to the image above). The top-level keys include `my-key` and `entities`. The value of `my-key` looks up data on the player itself in `entities`.
 
 ```
-
+{:my-key :player-a,
+ :other-players #{:player-b},
+ :dead-players #{},
+ :game-type :sumo,
+ :gravity [0.0 -10.0],
+ :time 0.0625,
+ :guns nil,
+ :energy nil,
+ :raycast {:angle 0, :entity :player-b, :distance 19.900501},
+ :entities
+ {:ground
+  {:type :fixed,
+   :components
+   {:it
+    {:angle 0.0,
+     :ang-vel 0.0,
+     :points
+     ({:point [-15 0], :position [-15.0 0.0], :velocity [0.0 0.0]}
+      {:point [15 0], :position [15.0 0.0], :velocity [0.0 0.0]})}},
+   :center-of-mass [0.0 0.0],
+   :velocity [0.0 0.0],
+   :ang-vel 0.0},
+  :player-b
+  {:type :creature,
+   :components
+   {:leg-a2
+    {:angle -0.15418871,
+     :ang-vel -5.085607,
+     :points
+     ({:point [0.0 -1.0],
+       :position [9.902391 0.031419516],
+       :velocity [-3.1771407 -0.23443818]})},
+    :leg-a1
+    {:angle 0.08354569,
+     :ang-vel 2.903983,
+     :points
+     ({:point [0.0 -1.0],
+       :position [10.060224 0.96973205],
+       :velocity [2.0184147 -0.5037533]})},
+    :leg-b1
+    {:angle 0.07445006,
+     :ang-vel 2.3248622,
+     :points
+     ({:point [0.0 -1.0],
+       :position [10.050722 0.97171587],
+       :velocity [1.6142511 -0.5385152]})},
+    :leg-b2
+    {:angle -0.06972484,
+     :ang-vel -2.2389994,
+     :points
+     ({:point [0.0 -1.0],
+       :position [9.977032 0.02376324],
+       :velocity [-0.7398797 -0.5470069]})},
+    :head
+    {:angle 0.08409492,
+     :ang-vel 2.61325,
+     :points
+     ({:point [0 0],
+       :position [9.976524 1.967101],
+       :velocity [-0.7526537 -0.625]})}},
+   :center-of-mass [10.000001 1.1878453],
+   :velocity [-1.6429416E-8 -0.625],
+   :ang-vel 0.0943025},
+  :player-a
+  {:joints
+   {:leg-a2
+    {:joint-angle 0.14607646,
+     :joint-speed 4.980435,
+     :motor-speed 5.0,
+     :motor-torque 27.739393},
+    :leg-b1
+    {:joint-angle 0.011406634,
+     :joint-speed 0.05610621,
+     :motor-speed -2.0,
+     :motor-torque -24.348429},
+    :leg-b2
+    {:joint-angle 0.07854703,
+     :joint-speed 2.4503949,
+     :motor-speed 2.0,
+     :motor-torque 0.6542258}},
+   :type :creature,
+   :components
+   {:leg-a2
+    {:angle 0.09388012,
+     :ang-vel 3.0961258,
+     :points
+     ({:point [0.0 -1.0],
+       :position [-9.942043 0.024747849],
+       :velocity [1.8869286 -0.4799577]})},
+    :leg-a1
+    {:angle -0.05219634,
+     :ang-vel -1.8843089,
+     :points
+     ({:point [0.0 -1.0],
+       :position [-10.038409 0.97041255],
+       :velocity [-1.2953231 -0.57580847]})},
+    :leg-b1
+    {:angle -0.040735666,
+     :ang-vel -1.4287319,
+     :points
+     ({:point [0.0 -1.0],
+       :position [-10.026945 0.9709799],
+       :velocity [-0.9666867 -0.59594375]})},
+    :leg-b2
+    {:angle 0.03781137,
+     :ang-vel 1.021663,
+     :points
+     ({:point [0.0 -1.0],
+       :position [-9.98683 0.021598697],
+       :velocity [0.35893047 -0.6056741]})},
+    :head
+    {:angle -0.0521423,
+     :ang-vel -1.4848381,
+     :points
+     ({:point [0 0],
+       :position [-9.986202 1.9694035],
+       :velocity [0.4209047 -0.625]})}},
+   :center-of-mass [-10.0 1.1878453],
+   :velocity [-6.315095E-9 -0.625],
+   :ang-vel -0.1310762}}
+}
 ```
 
 # Action
 
 A player responds to its perception of the world by taking actions. Usually this involves moving, using its joints. Accordingly, the response data gives the target speed for each joint to move at, or a `nil` value if a joint should relax. Note that a value of 0 means that force should be actively exerted to maintain the joint speed at zero despite contact forces.
 
-Joints have a maximum motor torque, currently 100 N m.
+Joints have a maximum motor torque, currently 200 N m.
 
 In the example above the player could respond with
 ```
-{:joints {:limb-a-rj 5.0
-          :limb-b-rj nil}}
+{:joints {:limb-a [5.0 200]   ;; [speed max-torque]
+          :limb-b nil}
+ :raycast 0.0                 ;; an angle (0 = right, Pi = left)
+}
 ```
 
 # Implementation
