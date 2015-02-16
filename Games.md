@@ -1,21 +1,43 @@
+All these games have a default time limit of 60 seconds.
 
-## Sumo
+In the screenshots below, all entities are labelled and their points-of-interest are marked with white dots.
 
-Just a flat ground/platform, aim is to push opponent off. Times out after 60s.
+## sumo
 
-## Vortex Maze
+The aim is to push your opponent off the edge. If a player's head falls below the -2m level it is out of the game. Last player remaining is the winner.
 
-Zero gravity. Aim is to push opponent into central vortex. There is a small suction force towards the vortex to avoid getting stuck floating in space. Has enclosing walls around, and four internal walls.
+Example: game-id `sumo` (just a flat stage):
 
-## Energy Race
+![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/sumo.png)
 
-Aim is to have more energy than opponent when the time limit is reached. Touch the scattered food particles with head to eat them and gain energy. Moving joints uses energy. Arena is a x^4 curve with a sine wave mixed in for foot-holds. Also two high platforms.
+## altitude
 
-## Altitude
+The aim is to be at a higher (head) position than your opponent when the time limit is reached.
 
-Aim is to be at a higher (head) position than opponent when the time limit is reached. Arena has large and small blocks, two platforms, a central swing (on rope joints) and a stalactite with hand-holds.
+Example: game-id `altitude-one`. This arena has large and small blocks, two platforms, a central swing (on rope joints) and a stalactite with hand-holds.
 
-## Hunt
+![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/altitude-one.png)
 
-Aim is to fire a bullet hitting your opponent. Each player has a gun attached to their head. It does not collide with things, but it has some angle at which it is pointed. There are special actions to
+## energy race
+
+The aim is to have more energy than opponent when the time limit is reached. Touch the scattered food particles with head to eat them and gain energy. Moving joints uses energy.
+
+Example: game-id `energy-race-one`. This arena is a x^4 curve with a sine wave mixed in for foot-holds. Also two high platforms.
+
+![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/energy-race-one.png)
+
+## hunt
+
+The aim is to fire a bullet hitting your opponent. Each player has a gun attached to their head. It does not collide with things, but it has some angle at which it is pointed. There are special actions to
 rotate the gun and to fire the gun. There is a maximum speed at which the gun can be rotated, so it can take several time steps to aim it.
+
+Example: game-id `hunt-one`:
+
+![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/hunt-one.png)
+
+
+## vortex maze
+
+Zero gravity. The aim is to push your opponent into the central vortex. There is a small suction force towards the vortex to avoid getting stuck floating in space. Has enclosing walls around, and four internal walls.
+
+![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/vortex-maze.png)
