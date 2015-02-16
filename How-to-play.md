@@ -187,8 +187,9 @@ A player responds to its perception of the world by taking actions. Usually this
 
 As an example, a bipoid player could respond with
 ```
-{:joint-motors {:limb-a [5.0 200]   ;; [speed max-torque]
-                :limb-b nil}
+{:joint-motors {:leg-b1 [5.0 200]   ;; [speed max-torque]
+                :leg-b2 [-5.0 200]  ;; [speed max-torque]
+                :leg-a2 nil}
  :raycast 0.0                       ;; an angle (0 = right, Pi = left)
  :gun {:fire true
        :speed 1.0}
