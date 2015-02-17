@@ -8,7 +8,11 @@ You can write a player program in any language as it will be running over the ne
 
 # Perception
 
-Bok provides high-level sensory input, ignoring the tasks of object segmentation and visual tracking. A player perceives the world every time step as a set of (named) entities. In the basic `sumo` game these are itself, its opponent and the ground. Each entity has a set of (named) components: the head and limbs of the creatures, or the single block that is the ground. Each component is represented by one or more Point Of Interest, like the ends of limbs or the edges of a platform. Finally, player entities can also perceive their own set of (named) joints. In more detail:
+Bok provides high-level sensory input, ignoring the tasks of object segmentation and visual tracking. A player perceives the world every time step as a set of (named) entities. In the basic `sumo` game these are itself, its opponent and the ground. Each entity has a set of (named) components: the head and limbs of the creatures, or the single block that is the ground. Each component is represented by one or more Point Of Interest, like the ends of limbs or the edges of a platform.
+
+Finally, player entities know the state of their own joints, and can detect any other objects they are touching.
+
+In more detail:
 
 * a **scene** perception consists of
   * metadata (e.g. my entity id, other players' entity ids, game type)
@@ -22,10 +26,13 @@ Bok provides high-level sensory input, ignoring the tasks of object segmentation
   * **joints** (only in one's self entity)
   * center of mass and velocity
 * **components** consist of
-  * **points-of-interest**
+  * points-of-interest (each having position and velocity)
   * angle
   * angular-velocity
-* **points-of-interest** have position and velocity.
+  * **contacts** (only in one's self entity)
+* **contacts** have
+  * entity-id touching
+  * points
 * **joints** have
   * joint speed
   * joint angle
