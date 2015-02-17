@@ -148,40 +148,48 @@ Player A will receive information about the state of the world in the following 
    :type :creature,
    :components
    {:leg-a2
-    {:angle 0.09388012,
-     :ang-vel 3.0961258,
+    {:contacts
+     ({:entity :ground,
+       :points ([-9.8170185 0.018589973]),
+       :normal [0.0 1.0]}),
+     :angle 0.31434545,
+     :ang-vel 3.9212081,
      :points
      ({:point [0.0 -1.0],
-       :position [-9.942043 0.024747849],
-       :velocity [1.8869286 -0.4799577]})},
+       :position [-9.769466 0.05264336],
+       :velocity [3.1470912 0.8341455]})},
     :leg-a1
-    {:angle -0.05219634,
-     :ang-vel -1.8843089,
+    {:angle -0.122914776,
+     :ang-vel -1.0557128,
      :points
      ({:point [0.0 -1.0],
-       :position [-10.038409 0.97041255],
-       :velocity [-1.2953231 -0.57580847]})},
+       :position [-10.084824 0.95402086],
+       :velocity [-0.6913108 -0.13369769]})},
     :leg-b1
-    {:angle -0.040735666,
-     :ang-vel -1.4287319,
+    {:angle -0.13155907,
+     :ang-vel -1.2897222,
      :points
      ({:point [0.0 -1.0],
-       :position [-10.026945 0.9709799],
-       :velocity [-0.9666867 -0.59594375]})},
+       :position [-10.092395 0.9581185],
+       :velocity [-0.9414109 -0.06341177]})},
     :leg-b2
-    {:angle 0.03781137,
-     :ang-vel 1.021663,
+    {:contacts
+     ({:entity :ground,
+       :points ([-10.034843 0.0047341883] [-9.93535 0.009763241]),
+       :normal [0.0 1.0]}),
+     :angle 0.1007812,
+     :ang-vel 0.86670524,
      :points
      ({:point [0.0 -1.0],
-       :position [-9.98683 0.021598697],
-       :velocity [0.35893047 -0.6056741]})},
+       :position [-9.985093 0.014498353],
+       :velocity [-0.013082266 0.056099948]})},
     :head
-    {:angle -0.0521423,
-     :ang-vel -1.4848381,
+    {:angle -0.12420255,
+     :ang-vel -1.0241383,
      :points
      ({:point [0 0],
-       :position [-9.986202 1.9694035],
-       :velocity [0.4209047 -0.625]})}},
+       :position [-9.961657 1.9473605],
+       :velocity [0.34373242 -0.23259386]})}},
    :center-of-mass [-10.0 1.1878453],
    :velocity [-6.315095E-9 -0.625],
    :ang-vel -0.1310762}}
