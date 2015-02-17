@@ -2,7 +2,7 @@ You can write a "player" program to control a creature. The player sees the stat
 
 Since creatures have different limbs and joints, a program is specific to one type of creature. So the first decision is, which type of [[creature|Creatures]] will your player be controlling?
 
-Bok [[games|Games]] come in several types with different aims: `sumo`, `altitude`, `energy-race` and `hunt`. Player programs will usually be specific to one of these game types.
+Bok [[games|Games]] come in several types with different aims: `sumo`, `altitude`, `energy-race`, `hunt` and `vortex`. Player programs will usually be specific to one of these game types.
 
 You can write a player program in any language as it will be running over the network; see [[Player servers|Player servers]].
 
