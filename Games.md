@@ -4,9 +4,9 @@ In the screenshots below, all entities are labelled and their points-of-interest
 
 ## sumo
 
-The aim is to push your opponent off the edge. If a player's head falls below the -2m level it is out of the game. Last player remaining is the winner.
+The aim is to push your opponent off the edge. If a player's head falls below a certain level it is out of the game. Last player remaining is the winner.
 
-Example: game-id `sumo` (just a flat stage):
+Example: game-id `sumo`. A simple flat stage 30m wide.
 
 ![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/sumo.png)
 
@@ -36,8 +36,10 @@ Example: game-id `hunt-one`:
 ![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/hunt-one.png)
 
 
-## vortex maze
+## vortex
 
-Zero gravity. The aim is to push your opponent into the central vortex. There is a small suction force towards the vortex to avoid getting stuck floating in space. Has enclosing walls around, and four internal barriers.
+The aim is to push your opponent into (touching) the vortex object. There is a small suction force towards the vortex. 
+
+Example: game-id `vortex-maze`. Zero gravity! Has enclosing walls around, and four internal barriers.
 
 ![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/vortex-maze.png)
