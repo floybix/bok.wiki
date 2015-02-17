@@ -61,6 +61,8 @@ Take a scene where two players are both using the `bipoid` creature type:
 
 Player A will receive information about the state of the world in the following nested data structure (the values here do not correspond to the image above). The top-level keys include `my-key` and `entities`. The value of `my-key` looks up data on the player itself in `entities`.
 
+The data encoding in this example is [EDN (extensible data notation)](https://github.com/edn-format/edn).
+
 ```
 {:my-key :player-a,
  :other-players #{:player-b},
