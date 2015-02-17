@@ -3,7 +3,7 @@ Player programs run as TCP servers, accepting bouts with all comers.
 
 Player servers must bind [ZeroMQ](http://zeromq.org/) sockets.
 
-The data format is [Transit](https://github.com/cognitect/transit-format).
+The data format is [Transit](https://github.com/cognitect/transit-format) MessagePack.
 
 ## Protocol
 
