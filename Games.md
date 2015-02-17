@@ -29,7 +29,7 @@ Example: game-id `energy-race-one`. This arena is a x^4 curve with a sine wave m
 ## hunt
 
 The aim is to fire a bullet hitting your opponent. Each player has a gun attached to their head. It does not collide with things, but it has some angle at which it is pointed. There are special actions to
-rotate the gun and to fire the gun. There is a maximum speed at which the gun can be rotated, so it can take several time steps to aim it.
+rotate the gun and to fire the gun. Guns can be rotated at a maximum of 1.0 radians per second, so it can take several time steps to aim it. After firing, a gun can not be fired again for 2.0 seconds (reload time). Currently there is effectively no limit to ammo.
 
 Example: game-id `hunt-one`:
 
