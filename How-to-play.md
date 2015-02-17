@@ -31,7 +31,7 @@ In more detail:
   * angular-velocity
   * **contacts** (only in one's self entity)
 * **contacts** have
-  * entity-id touching
+  * entity-id (that I am touching)
   * points
 * **joints** have
   * joint speed
