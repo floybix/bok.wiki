@@ -21,6 +21,8 @@ All messages are sent as maps with keyword keys including at least `:type`.
 * Runner sends `{:type :react, :bout-id string, :data {...}}`
   * Player responds with `{:type :actions, :data {...}}`
 
+The data sent by the runner is not the full scene perception. For efficiency, only changed values are sent. Specifically, considering the data as a tree (nested maps), key-value pairs are omitted when they remain constant. When a key-value is to be removed, it is included with a nil value.
+
 ### Epilogue
 
 1. Runner sends `{:type :finished, :bout-id string}`
