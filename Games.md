@@ -38,6 +38,6 @@ Example: game-id `hunt-one`:
 
 ## vortex maze
 
-Zero gravity. The aim is to push your opponent into the central vortex. There is a small suction force towards the vortex to avoid getting stuck floating in space. Has enclosing walls around, and four internal walls.
+Zero gravity. The aim is to push your opponent into the central vortex. There is a small suction force towards the vortex to avoid getting stuck floating in space. Has enclosing walls around, and four internal barriers.
 
 ![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/vortex-maze.png)
