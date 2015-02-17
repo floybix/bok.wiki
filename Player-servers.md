@@ -28,3 +28,4 @@ The data sent by the runner is not the full scene perception. For efficiency, on
 1. Runner sends `{:type :finished, :bout-id string, :winner id}`
   * Player responds with `{:type :bye}`
 
+The winner id is `nil` if there was no winner, such as in a `sumo` game when the time limit is reached.
