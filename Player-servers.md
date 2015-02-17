@@ -5,7 +5,7 @@ Player servers must bind [ZeroMQ](http://zeromq.org/) sockets.
 
 The data format is [Transit](https://github.com/cognitect/transit-format).
 
-## Hatto protocol
+## Protocol
 
 All messages are sent as maps with keyword keys including at least `:type`.
 
