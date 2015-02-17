@@ -14,14 +14,16 @@ All messages are sent as maps with keyword keys including at least `:type`.
 * Runner sends `{:type :invite, :bout-id string}`
   * Player responds with `{:type :join, :bout-id string}`
 * Runner sends `{:type :identify}`
-  * Players responds with `{:type :ident, :data {...}}`
+  * Player responds with `{:type :ident, :data {...}}`
+
+The ident data must include keys `:creature-type`, `:name`, `:version`.
 
 ### Main loop
 
 * Runner sends `{:type :react, :bout-id string, :data {...}}`
   * Player responds with `{:type :actions, :data {...}}`
 
-The data sent by the runner is not the full scene perception. For efficiency, only changed values are sent. Specifically, considering the data as a tree (nested maps), key-value pairs are omitted when they remain constant. When a key-value is to be removed, it is included with a `nil` value.
+The data sent by the runner is not the full scene perception. For efficiency, only changed values are sent. Specifically, considering the data as a tree of nested maps, keys are omitted when their values remain constant. When a key-value is to be removed, it is included with a `nil` value.
 
 ### Epilogue
 
