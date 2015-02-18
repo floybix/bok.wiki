@@ -28,18 +28,19 @@ Another example: game-id `climbly-altitude`. This arena has large and small bloc
 
 The winner is the player with most energy when the time limit is reached. Players can touch the scattered food particles with their head to eat them and gain energy. Moving joints uses energy.
 
-Example: game-id `energy-race-one`. This arena is a x^4 curve with a sine wave mixed in for foot-holds. Also two high platforms.
+Example: game-id `bowl-energy-race`. This arena is a bowl-like x<sup>4</sup> curve with a sine wave mixed in for foot-holds. Also two high platforms.
 
-![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/energy-race-one.png)
+![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/bowl-energy-race.png)
 
 ## hunt
 
-Winner is the last surviving player. Players are out of the game if hit by bullets. Each player has a gun attached to their head. It does not collide with things, but it has some angle at which it is pointed. There are special actions to rotate the gun and to fire the gun. Guns can be rotated at a maximum of 1.0 radians per second, so aiming can take several time steps. After firing (and at the start of the game), a gun can not be fired again for 2.0 seconds. Currently there is effectively no limit to ammo.
+Winner is the last surviving player. Players are out of the game if hit by bullets. Each player has a gun attached to their head. It does not collide with things, but it has some angle at which it is pointed. There are special actions to rotate the gun and to fire the gun. Guns can be rotated at a maximum of 1.5 radians per second, so aiming can take several time steps (~ 2 seconds to flip). After firing (and at the start of the game), a gun can not be fired again for 2.0 seconds. Currently there is effectively no limit to ammo.
 
-Example: game-id `hunt-one`:
+Example: game-id `cavern-hunt`:
 
-![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/hunt-one.png)
+![game screenshot](https://raw.githubusercontent.com/floybix/bok/master/runner/resources/cavern-hunt.png)
 
+Other hunt games: `mayan-hunt`, `climbly-hunt`.
 
 ## vortex
 
