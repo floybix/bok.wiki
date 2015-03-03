@@ -2,9 +2,9 @@ So far, three creature types have been defined. They are all controlled at revol
 
 # bipoid
 
-A `bipoid` has two legs, each extending 2m, directly attached to the head. One thigh --- component `leg-a1` --- is _welded_ to the head (i.e. the head rotates with it), whereas the other 3 leg components have free revolute joints. It does not have 2 free hip joints because that ends up just spinning the circular head with no effect.
+A `bipoid` has two legs, each extending 2m, directly attached to the head. Each leg terminates in a circle which can act like a wheel or foot: it is on a rotating joint, but (as with any joint) it can also be held steady.
 
-Head diameter is 0.5m with a density of 10 kg/m2, and limbs have double the density. Its total mass is 10 kg.
+Head diameter is 0.5m with a density of 10 kg/m2, and limbs have double the density. Its total mass is 11.5 kg.
 
 ![bipoid diagram showing body components, points of interest and joints.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/bipoid.png)
 
@@ -18,8 +18,8 @@ Head diameter is 0.5m. Head, torso and arms have a density of 5 kg/m2, while leg
 
 # wormoid
 
-A `wormoid` has a single limb of 5 equal segments, each 0.75m, making a total length 3.75m. The first segment -- component `seg-1` -- is welded to the head, while the others are attached with revolute joints.
+A `wormoid` has a single limb of 8 equal segments, each 0.75m, with a total length 5.3m. The first segment -- component `seg-1` -- is welded to the head, while the others are attached with revolute joints.
 
-Head diameter is 0.5m with a density of 10 kg/m2, and limb segments have double the density. Its total mass is 9.5kg.
+Head diameter is 0.2m, the same as the limb segments, and all have a density of 10 kg/m2. Its total mass is 12.5kg.
 
 ![wormoid diagram showing body components, points of interest and joints.](https://raw.githubusercontent.com/floybix/hatto/master/runner/resources/wormoid.png)
