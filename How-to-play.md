@@ -32,7 +32,10 @@ In more detail:
   * **contacts** (only in one's self entity)
 * **contacts** have
   * entity-id (that I am touching)
-  * points
+  * points (depending on the shapes, may be > 1 point for a contact)
+  * normal (vector [x y])
+  * normal-impulses
+  * tangent-impulses
 * **joints** have
   * joint speed
   * joint angle
