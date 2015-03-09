@@ -1,6 +1,6 @@
 Games are of different types which define the players' goal: `sumo`, `altitude`, `energy-race`, `hunt` and `vortex`. They are described below. All these games have a default time limit of 60 seconds (perhaps this could be longer for the last 3).
 
-Although typically these games would be played by 2 players, technically they can support more, and the last surviving player is the winner.
+Although typically these games would be played by 2 players, technically they can support more, and the last surviving player is the winner. They can also be run with 1 player, such as for learning and testing basic movements.
 
 In the screenshots, all entities are labelled and their points-of-interest are marked with white dots.
 
