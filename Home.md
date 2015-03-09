@@ -1,2 +1,2 @@
-hatto wiki.
+Hello wiki.
 
