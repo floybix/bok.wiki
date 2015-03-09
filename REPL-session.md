@@ -13,7 +13,7 @@ Now in the REPL we want to load your player namespace and start its server so it
 ;; so we can peek at the state later
 (def bouts (atom {}))
 ;; start the player server on given TCP port
-(def th #(Thread. (main 5555 bouts))
+(def th (Thread. #(main 5555 bouts))
 (.start th)
 ;=> starting server on TCP port  5555
 ```
