@@ -45,7 +45,7 @@ In more detail:
 
 ## The Raycast API
 
-There is another way to receive sensory input: using raycasting. A raycast is an action asking what can be seen at a specific angle from one's eyes (i.e. head position). The result of a raycast is returned in the scene perception on the following time step, and consists of the entity id of whatever entity was seen, if any, and the distance to it. Only one raycast angle can be perceived per time step.
+There is another way to receive sensory input: using raycasting. A raycast is an action asking what can be seen at specific angles from one's eyes (i.e. head position). The result of a raycast is returned in the scene perception on the following time step, and consists of the entity id of whatever entity was seen, if any, and the distance to it. Multiple raycast angles can be perceived per time step.
 
 
 ## Line of sight filtering
@@ -75,7 +75,7 @@ The data encoding in this example is [EDN (extensible data notation)](https://gi
  :time 0.0625,
  :guns nil,
  :energy nil,
- :raycast {:angle 0, :entity :player-b, :distance 19.900501},
+ :raycast ({:angle 0, :entity :player-b, :distance 19.900501}),
  :entities
  {:ground
   {:type :fixed,
@@ -207,7 +207,7 @@ As an example, a bipoid player could respond with
 {:joint-motors {:leg-b1 [5.0 200]   ;; [speed max-torque]
                 :leg-b2 [-5.0 200]  ;; [speed max-torque]
                 :leg-a2 nil}
- :raycast 0.0                       ;; an angle (0 = right, Pi = left)
+ :raycast [0.0]                     ;; a list of angles (0 = right, Pi = left)
  :gun {:fire true
        :speed 1.0}
 }
