@@ -203,13 +203,22 @@ The data encoding in this example is [EDN (extensible data notation)](https://gi
 A player responds to its perception of the world by taking actions. Usually this involves moving, using its joints. Accordingly, the response data gives the target speed for each joint to move at, or a `nil` value if a joint should relax. Speed is in radians per second, and positive is counter-clockwise. Note that a speed value of 0 means that a force should be actively exerted to maintain the joint speed at zero despite contact forces. A second parameter is the maximum torque to use in attaining the target speed. A global limit is also applied to joint motor torques, currently 200 N m.
 
 As an example, a bipoid player could respond with
-```
+```clojure
 {:joint-motors {:leg-b1 [5.0 200]   ;; [speed max-torque]
                 :leg-b2 [-5.0 200]  ;; [speed max-torque]
                 :leg-a2 nil}
  :raycast [0.0]                     ;; a list of angles (0 = right, Pi = left)
  :gun {:fire true
        :speed 1.0}
+}
+```
+
+Alternatively, instead of giving target motor speeds, you can give motor torques directly.
+
+```clojure
+{:joint-torques {:leg-b1 100
+                 :leg-b2 -100
+                 :leg-a2 0}
 }
 ```
 
