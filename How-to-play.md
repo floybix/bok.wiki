@@ -213,7 +213,7 @@ As an example, a bipoid player could respond with
 }
 ```
 
-Alternatively, instead of giving target motor speeds, you can give motor torques directly.
+Alternatively, instead of giving target motor speeds, you can apply a torque directly to the joint.
 
 ```clojure
 {:joint-torques {:leg-b1 100
